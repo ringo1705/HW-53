@@ -15,6 +15,12 @@ const App = () => {
         {task: "Watch a movie", id: crypto.randomUUID()}
     ])
 
+    const [currentTask, setCurrentTask] = useState("")
+
+    const changeTask = (event: ChangeEvent<HTMLInputElement>) => {
+        setCurrentTask(event.target.value)
+    }
+
     const addTask = () => {
         const tasksCopy = [...tasks];
         const newTask = {task: currentTask, id: crypto.randomUUID()};
@@ -24,10 +30,16 @@ const App = () => {
         setCurrentTask("");
     }
 
-    const [currentTask, setCurrentTask] = useState("")
+    const removeTask = (id: string) => {
+        const index = tasks.findIndex(task => task.id === id);
+        if (index === -1) {
+            return;
+        }
 
-    const changeTask = (event: ChangeEvent<HTMLInputElement>) => {
-        setCurrentTask(event.target.value)
+        const copyTasks = [...tasks];
+        copyTasks.splice(index, 1);
+
+        setTasks(copyTasks);
     }
 
 
@@ -42,7 +54,9 @@ const App = () => {
                 return (
                     <Task
                         key={todo.id}
-                        task={todo.task}>
+                        task={todo.task}
+                        onRemove={() => removeTask(todo.id)}>
+
                     </Task>
                 )
             })}
